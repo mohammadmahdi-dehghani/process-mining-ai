@@ -79,6 +79,14 @@ def waiting_times(log):
     return table.drop(columns="sum").rename_axis("Step").round(1)
 
 
+def payment_days(log):
+    """Count payments and payment runs (payments with the same timestamp) per weekday."""
+    paid_at = log.loc[log[ACTIVITY] == PAID, TIME]
+    table = paid_at.groupby(paid_at.dt.day_name()).agg(["count", "nunique"])
+    table.columns = ["Payments", "Payment runs"]
+    return table.sort_values("Payments", ascending=False).rename_axis("Weekday")
+
+
 def to_markdown(table):
     """Write a table as Markdown so GitHub can show it."""
     rows = [table.columns, ["---"] * len(table.columns), *table.values.tolist()]
@@ -100,6 +108,7 @@ def main():
         "Throughput time in days (paid cases)": throughput(cases).reset_index(),
         "Rejection rate per department": rejection_rates(log),
         "Waiting time per step in days": waiting_times(log).reset_index(),
+        "Payments per weekday": payment_days(log).reset_index(),
     }.items():
         print(f"\n--- {title} ---")
         print(table.to_string(index=False))

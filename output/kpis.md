@@ -37,3 +37,12 @@
 | APPROVED by ADMINISTRATION -> REJECTED by SUPERVISOR | 190 | 0.9 | 2.2 | 0.4 |
 | REJECTED by BUDGET OWNER -> REJECTED by EMPLOYEE | 58 | 1.0 | 2.1 | 0.1 |
 | APPROVED by ADMINISTRATION -> REJECTED by BUDGET OWNER | 59 | 0.4 | 1.3 | 0.1 |
+
+## Payments per weekday
+
+| Weekday | Payments | Payment runs |
+| --- | --- | --- |
+| Thursday | 4579 | 58 |
+| Monday | 3297 | 55 |
+| Tuesday | 26 | 2 |
+| Wednesday | 1 | 1 |
