@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+
+# Data is not redistributed (CC BY-NC 4.0) - see README for the download link
+data/
+
+# Secrets
+.env
+
+# macOS
+.DS_Store
