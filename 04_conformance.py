@@ -28,6 +28,13 @@ TO_BE_MODEL = """->(
     'Payment Handled'
 )"""
 
+# Every paid case should contain these steps
+PAYMENT_CONTROLS = [
+    "APPROVED by ADMINISTRATION",
+    "FINAL_APPROVED by SUPERVISOR",
+    "Request Payment",
+]
+
 SKIP = ">>"  # PM4Py's sign for "nothing happened on this side"
 
 
@@ -51,6 +58,25 @@ def find_deviations(alignment):
     return deviations
 
 
+def check_payments(log):
+    """Count the paid cases in which a control step never happened."""
+    steps = log.groupby(CASE)[ACTIVITY].agg(set)
+    paid = steps[steps.map(lambda done: "Payment Handled" in done)]
+    rows = [
+        f"| {control} | {sum(control not in done for done in paid):,} |"
+        for control in PAYMENT_CONTROLS
+    ]
+    return "\n".join([
+        "## Payment controls",
+        "",
+        f"{len(paid):,} cases were paid. This table counts the paid cases without a control step.",
+        "",
+        "| Step that never happened | Paid cases |",
+        "| --- | --- |",
+        *rows,
+    ])
+
+
 def main():
     log = load_log()
     tree = pm4py.parse_process_tree(" ".join(TO_BE_MODEL.split()))
@@ -69,12 +95,15 @@ def main():
 
     # Each deviation counts once per case
     counts = Counter(d for deviations in per_case for d in deviations)
-    rows = [f"| {name} | {n:,} | {n / total:.1%} |" for name, n in counts.most_common()]
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    rows = [f"| {name} | {n:,} | {n / total:.1%} |" for name, n in ranked]
     table = "\n".join(["| Deviation | Cases | Share of all cases |", "| --- | --- | --- |", *rows])
 
-    print(f"\n{summary}\n\n{table}")
+    controls = check_payments(log)
+
+    print(f"\n{summary}\n\n{table}\n\n{controls}")
     REPORT_FILE.parent.mkdir(exist_ok=True)
-    REPORT_FILE.write_text(f"# Conformance 2018\n\n{summary}\n\n{table}\n")
+    REPORT_FILE.write_text(f"# Conformance 2018\n\n{summary}\n\n{table}\n\n{controls}\n")
     print(f"\nSaved {REPORT_FILE}")
 
 

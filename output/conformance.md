@@ -18,3 +18,13 @@
 | Extra: REJECTED by BUDGET OWNER | 58 | 0.7% |
 | Extra: APPROVED by BUDGET OWNER | 13 | 0.2% |
 | Extra: FOR_APPROVAL by ADMINISTRATION | 1 | 0.0% |
+
+## Payment controls
+
+7,903 cases were paid. This table counts the paid cases without a control step.
+
+| Step that never happened | Paid cases |
+| --- | --- |
+| APPROVED by ADMINISTRATION | 0 |
+| FINAL_APPROVED by SUPERVISOR | 0 |
+| Request Payment | 7 |

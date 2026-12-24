@@ -1,21 +1,24 @@
-# Travel Expense Process 2018
+# Travel Expense Report 2018
 
 ## Key findings
 
-- **Conformance:** 7,082 of 8,260 cases (85.7%) follow the to-be process exactly.
-- **Rework:** 848 of 8,160 submitted declarations (10.4%) were submitted more than once. Paid cases with rework took a median of 13.2 days, compared with 7.3 days without rework.
-- **Controls work:** Administration rejected 10.4% of its decisions, the supervisor 2.7% and the budget owner 2.1%. Most rejections therefore happen at the first check.
-- **Waiting time:** The largest share (28.5%) is between payment request and payment. The step from final approval to payment request follows with 23.5%.
-- **Payment days:** Almost all payments were made on Thursday (4,579) and Monday (3,297).
+- **Payment controls work:** All 7,903 paid cases had approval by Administration and final approval by the Supervisor. In 7 paid cases, the step "Request Payment" is missing.
+- **Most cases follow the process:** 85.7% of cases match the to-be process exactly.
+- **Rework goes with longer throughput:** 10.4% of submitted declarations were submitted more than once. Their median time to payment was 13.2 days, compared with 7.3 days without rework.
+- **Administration rejects most often:** Its rejection rate is 10.4%, compared with 2.7% for Supervisors and 2.1% for Budget Owners. This shows that the first check works.
+- **The largest waiting times come after final approval:** The wait from payment request to payment has the largest share (28.5%, median 3.2 days). The wait from final approval to payment request is second (23.5%, median 1.1 days).
+- **Payments are concentrated on two weekdays:** Almost all were made on Thursday (4,579) or Monday (3,297).
 
 ## Recommendation
 
-Look first at the two steps after final approval, because they have the largest shares of waiting time. Check whether payment requests can be created sooner and whether an extra payment run is useful. Test this on a small scale first.
+1. **Start with the payment phase.** Check whether payment requests can be created faster after final approval, and test an extra payment run. *Hypothesis: fixed payment days cause part of the waiting time.*
+2. **Reduce avoidable rework.** Record rejection reasons, then test a short checklist for employees before submission. *Hypothesis: missing or incorrect information causes many rejections.*
 
-*Hypothesis:* the fixed payment days cause part of the waiting time.
+Keep the existing approval checks.
 
 ## Open questions
 
-- Why does Administration reject declarations? *Hypothesis:* information or receipts are missing. The rejection reasons should be reviewed.
-- Why do 357 cases have no final supervisor approval, and 295 no approval by Administration? *Hypothesis:* some cases were still open or were stopped after a rejection.
-- Were any declarations paid without final approval? The tables do not show this, so these cases should be checked individually.
+- Why does Administration reject declarations?
+- Why did 7 paid cases have no "Request Payment" step?
+- Why do 357 cases have no "Payment Handled" step? *Hypothesis: some were still open or were withdrawn.*
+- Are the fixed payment days a deliberate choice?
